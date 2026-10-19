@@ -2,4 +2,7 @@ client_id = "4857c8630ad948b5a8a0b1898b83cb6c"
 flip_status_indicators = true
 
 [keybindings]
-"Shift+s" = "noop"
+"Shift+q" = "focus queue"
+"Shift+s" = "focus search"
+"Shift+h" = "focus library"
+"Shift+c" = "focus cover"
