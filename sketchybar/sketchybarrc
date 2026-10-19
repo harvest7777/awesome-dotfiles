@@ -107,6 +107,16 @@ sketchybar --add event spotify_change com.spotify.client.PlaybackStateChanged \
                  script="$PLUGIN_DIR/spotify.sh" \
            --subscribe spotify spotify_change
 
+# ncspot has no system notification, so ncspot_watch.py relays its IPC socket.
+# Restart the watcher on reload so only one is connected.
+sketchybar --add event ncspot_change \
+           --add item ncspot right \
+           --set ncspot icon=󰝚 label.max_chars=28 drawing=off \
+                 script="$PLUGIN_DIR/ncspot.sh" \
+           --subscribe ncspot ncspot_change
+pkill -f "$PLUGIN_DIR/ncspot_watch.py"
+"$PLUGIN_DIR/ncspot_watch.py" >/dev/null 2>&1 &
+
 ##### Popups #####
 # Calendar under the clock and connected devices under bluetooth. Styles and
 # the row-building helper live in plugins/popup_rows.sh; the event and device
@@ -148,7 +158,7 @@ group=(
 )
 sketchybar --add bracket left_group workspace chevron front_app sparkles wifi bluetooth \
            --set left_group "${group[@]}" \
-           --add bracket right_group clock volume battery spotify \
+           --add bracket right_group clock volume battery spotify ncspot \
            --set right_group "${group[@]}"
 
 ##### Force all scripts to run the first time (never do this in a script) #####
