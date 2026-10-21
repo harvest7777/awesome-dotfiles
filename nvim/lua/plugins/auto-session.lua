@@ -28,7 +28,8 @@ return {
 
             for _, buf in ipairs(vim.api.nvim_list_bufs()) do
               local name = vim.api.nvim_buf_get_name(buf)
-              if name ~= '' and vim.fn.isdirectory(name) == 1 then
+              -- directory and oil explorer buffers aren't worth restoring
+              if name:match('^oil://') or (name ~= '' and vim.fn.isdirectory(name) == 1) then
                 pcall(vim.api.nvim_buf_delete, buf, { force = true })
               end
             end

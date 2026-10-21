@@ -15,7 +15,7 @@ return {
       { '<leader>h', group = 'git hunk' },
       { '<leader>i', group = 'PR link' },
       { '<leader>l', group = 'wrap / latex' },
-      { '<leader>n', group = 'yazi / messages' },
+      { '<leader>n', group = 'files / messages' },
       { '<leader>o', group = 'open' },
       { '<leader>q', group = 'quit' },
       { '<leader>r', group = 'rename' },

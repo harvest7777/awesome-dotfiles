@@ -252,12 +252,12 @@ vim.keymap.set('n', '<leader>dn', function()
 end, { desc = 'Find directory' })
 
 -------------------------------------------------------------------------------
--- Yazi
+-- Oil
 -------------------------------------------------------------------------------
-vim.keymap.set('n', '<leader>no', function()
-  local current_file_path = vim.fn.resolve(vim.fn.expand('%:p'))
-  require('yazi').yazi(nil, current_file_path, { reveal_path = current_file_path })
-end, { desc = 'Yazi at current file' })
+-- With no argument oil opens the current file's folder, cursor on the file
+vim.keymap.set('n', '<leader>no', function() require('oil').open() end,
+  { desc = "Explore current file's folder" })
+vim.keymap.set('n', '-', function() require('oil').open() end, { desc = 'Explore parent folder' })
 
 vim.keymap.set('n', '<leader>oo', function()
   vim.fn.jobstart({ 'open', vim.fn.expand('%:p:h') }, { detach = true })
@@ -269,16 +269,16 @@ local function explorer_root()
 end
 
 vim.keymap.set('n', '<leader>nr', function()
-  require('yazi').yazi(nil, explorer_root())
-end, { desc = 'Yazi at git root' })
+  require('oil').open(explorer_root())
+end, { desc = 'Explore git root' })
 
 vim.keymap.set('n', '<leader>ne', function()
-  local dir = vim.g.yazi_last_directory
+  local dir = vim.g.oil_last_directory
   if not dir or vim.fn.isdirectory(dir) == 0 then
     dir = explorer_root()
   end
-  require('yazi').yazi(nil, dir)
-end, { desc = 'Yazi where last closed' })
+  require('oil').open(dir)
+end, { desc = 'Explore where last left' })
 
 -------------------------------------------------------------------------------
 -- Todo
