@@ -231,6 +231,10 @@ vim.keymap.set('n', '<C-Right>', '<cmd>vertical resize +5<cr>', { desc = 'Wider 
 -------------------------------------------------------------------------------
 -- Telescope
 -------------------------------------------------------------------------------
+-- <leader>fn opens with the last query typed in. Enter reruns it, and the
+-- first character typed replaces it instead of appending to it.
+local last_find_query = ''
+
 vim.keymap.set('n', '<leader>fn', function()
   local dir = vim.fn.getcwd()
   require('telescope.builtin').find_files({
@@ -239,6 +243,34 @@ vim.keymap.set('n', '<leader>fn', function()
     hidden = true,
     -- hidden = true would otherwise drag in every object under .git/
     file_ignore_patterns = { '^%.git/', '/%.git/' },
+    default_text = last_find_query,
+    attach_mappings = function(prompt_bufnr)
+      local picker = require('telescope.actions.state').get_current_picker(prompt_bufnr)
+      local prefilled = last_find_query
+
+      vim.api.nvim_create_autocmd('BufLeave', {
+        buffer = prompt_bufnr,
+        once = true,
+        callback = function() last_find_query = picker:_get_prompt() end,
+      })
+
+      -- Runs after telescope has typed in the default text, so the first
+      -- change seen here is the user's
+      if prefilled ~= '' then
+        vim.api.nvim_buf_attach(prompt_bufnr, false, {
+          on_lines = function()
+            local prompt = picker:_get_prompt()
+            -- Characters added at the end replace the query; anything else
+            -- (backspace, editing in the middle) edits it as usual
+            if #prompt > #prefilled and prompt:sub(1, #prefilled) == prefilled then
+              vim.schedule(function() picker:reset_prompt(prompt:sub(#prefilled + 1)) end)
+            end
+            return true -- detach: only the first change is special
+          end,
+        })
+      end
+      return true
+    end,
   })
 end, { desc = 'Find file' })
 
