@@ -1,5 +1,7 @@
 set -gx EDITOR nvim
 fish_add_path -g $HOME/.cargo/bin
+# claude (Claude Code's native installer puts it here)
+fish_add_path -g $HOME/.local/bin
 
 fnm env --use-on-cd --shell fish | source
 
