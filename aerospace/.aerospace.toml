@@ -83,6 +83,11 @@ run = 'layout floating'
 if.app-name-regex-substring = 'Calculator'
 run = 'layout floating'
 
+# by bundle id: the game's java window is also named "Prism Launcher: ..."
+[[on-window-detected]]
+if.app-id = 'org.prismlauncher.PrismLauncher'
+run = 'layout floating'
+
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
 # Possible values:
 # - Constant:     gaps.outer.top = 8
