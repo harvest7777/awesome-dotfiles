@@ -23,6 +23,14 @@ return {
       },
       question_enter = {
         function(q)
+          -- the plugin folds imports with :N,Mfold, which treesitter's
+          -- foldmethod=expr rejects, so switch this window to manual first
+          vim.api.nvim_win_call(q.winid, function()
+            vim.wo.foldmethod = 'manual'
+            vim.cmd('normal! zE')
+          end)
+          q:editor_fold_imports(false)
+
           local map = function(lhs, cmd, desc)
             vim.keymap.set('n', lhs, '<cmd>Leet ' .. cmd .. '<cr>', { buffer = q.bufnr, desc = 'Leet: ' .. desc })
           end
