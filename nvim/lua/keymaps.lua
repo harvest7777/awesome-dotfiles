@@ -228,6 +228,31 @@ vim.keymap.set('n', '<C-Down>', '<cmd>resize -5<cr>', { desc = 'Shorter window' 
 vim.keymap.set('n', '<C-Left>', '<cmd>vertical resize -5<cr>', { desc = 'Narrower window' })
 vim.keymap.set('n', '<C-Right>', '<cmd>vertical resize +5<cr>', { desc = 'Wider window' })
 
+-- Zoom like tmux's prefix z: grow this window to fill the tab, then put every
+-- window back at its old size. The saved sizes live on the tab (t:zoom_restore).
+vim.keymap.set('n', '<leader>wz', function()
+  if vim.t.zoom_restore then
+    vim.cmd(vim.t.zoom_restore)
+    vim.t.zoom_restore = nil
+  else
+    vim.t.zoom_restore = vim.fn.winrestcmd()
+    vim.cmd('wincmd | | wincmd _')
+  end
+end, { desc = 'Toggle zoom window' })
+
+-- winrestcmd() resizes by window number, so a split opened or closed while
+-- zoomed would restore the wrong windows; drop the zoom and even them out.
+-- Floats (hover, completion, noice) come and go constantly, so skip those.
+vim.api.nvim_create_autocmd({ 'WinNew', 'WinClosed' }, {
+  callback = function(ev)
+    if not vim.t.zoom_restore then return end
+    local win = ev.event == 'WinClosed' and tonumber(ev.match) or vim.api.nvim_get_current_win()
+    if vim.api.nvim_win_get_config(win).relative ~= '' then return end
+    vim.t.zoom_restore = nil
+    vim.schedule(function() vim.cmd('wincmd =') end)
+  end,
+})
+
 -------------------------------------------------------------------------------
 -- Telescope
 -------------------------------------------------------------------------------
