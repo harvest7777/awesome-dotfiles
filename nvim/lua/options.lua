@@ -94,3 +94,13 @@ vim.diagnostic.config({
     source = true,
   },
 })
+
+-- Hard-wrap at 80 in every filetype, typing included. Set on FileType so it
+-- lands after ftplugins, which reset textwidth and drop the 't' flag.
+vim.o.textwidth = 80
+vim.api.nvim_create_autocmd('FileType', {
+  callback = function()
+    vim.opt_local.textwidth = 80
+    vim.opt_local.formatoptions:append('t')
+  end,
+})
