@@ -41,6 +41,7 @@ return {
           map('<leader>kl', 'list', 'problem list')
           map('<leader>kt', 'tabs', 'open problems')
           map('<leader>ky', 'yank', 'yank solution')
+          map('<leader>kR', 'reset', 'reset code to the starter template')
           map('<leader>ko', 'open', 'open in browser')
           map('<leader>km', 'menu', 'menu')
         end,
