@@ -256,27 +256,21 @@ vim.api.nvim_create_autocmd({ 'WinNew', 'WinClosed' }, {
 -------------------------------------------------------------------------------
 -- Telescope
 -------------------------------------------------------------------------------
--- <leader>fn opens with the last query typed in. Enter reruns it, and the
--- first character typed replaces it instead of appending to it.
-local last_find_query = ''
-
-vim.keymap.set('n', '<leader>fn', function()
-  local dir = vim.fn.getcwd()
-  require('telescope.builtin').find_files({
-    prompt_title = 'Find files in ' .. vim.fn.fnamemodify(dir, ':~'),
-    cwd = dir,
-    hidden = true,
-    -- hidden = true would otherwise drag in every object under .git/
-    file_ignore_patterns = { '^%.git/', '/%.git/' },
-    default_text = last_find_query,
-    attach_mappings = function(prompt_bufnr)
+-- Pickers made through remember_query open with the last query typed in.
+-- Enter reruns it, and the first character typed replaces it instead of
+-- appending to it. Each picker remembers its own query.
+local function remember_query()
+  local last_query = ''
+  return function(opts)
+    opts.default_text = last_query
+    opts.attach_mappings = function(prompt_bufnr)
       local picker = require('telescope.actions.state').get_current_picker(prompt_bufnr)
-      local prefilled = last_find_query
+      local prefilled = last_query
 
       vim.api.nvim_create_autocmd('BufLeave', {
         buffer = prompt_bufnr,
         once = true,
-        callback = function() last_find_query = picker:_get_prompt() end,
+        callback = function() last_query = picker:_get_prompt() end,
       })
 
       -- Runs after telescope has typed in the default text, so the first
@@ -295,8 +289,22 @@ vim.keymap.set('n', '<leader>fn', function()
         })
       end
       return true
-    end,
-  })
+    end
+    return opts
+  end
+end
+
+local with_last_find_query = remember_query()
+
+vim.keymap.set('n', '<leader>fn', function()
+  local dir = vim.fn.getcwd()
+  require('telescope.builtin').find_files(with_last_find_query({
+    prompt_title = 'Find files in ' .. vim.fn.fnamemodify(dir, ':~'),
+    cwd = dir,
+    hidden = true,
+    -- hidden = true would otherwise drag in every object under .git/
+    file_ignore_patterns = { '^%.git/', '/%.git/' },
+  }))
 end, { desc = 'Find file' })
 
 vim.keymap.set('n', '<leader>dn', function()
