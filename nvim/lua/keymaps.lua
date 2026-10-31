@@ -307,6 +307,15 @@ vim.keymap.set('n', '<leader>fn', function()
   }))
 end, { desc = 'Find file' })
 
+local with_last_buffer_query = remember_query()
+
+vim.keymap.set('n', '<leader>bn', function()
+  require('telescope.builtin').buffers(with_last_buffer_query({
+    prompt_title = 'Open buffers',
+    sort_mru = true,
+  }))
+end, { desc = 'Find open buffer' })
+
 vim.keymap.set('n', '<leader>dn', function()
   local root = vim.fn.getcwd()
   require('telescope.builtin').find_files({
