@@ -1,3 +1,21 @@
+-- open every Tab-marked entry, or just the current one when nothing is marked
+local function open_selected(bufnr)
+  local actions = require('telescope.actions')
+  local picker = require('telescope.actions.state').get_current_picker(bufnr)
+  local selections = picker:get_multi_selection()
+  if #selections == 0 or not (selections[1].path or selections[1].filename) then
+    return actions.select_default(bufnr)
+  end
+
+  actions.close(bufnr)
+  for _, entry in ipairs(selections) do
+    vim.cmd.edit(vim.fn.fnameescape(entry.path or entry.filename))
+    if entry.lnum then
+      pcall(vim.api.nvim_win_set_cursor, 0, { entry.lnum, math.max((entry.col or 1) - 1, 0) })
+    end
+  end
+end
+
 return {
   'nvim-telescope/telescope.nvim',
   dependencies = {
@@ -13,6 +31,10 @@ return {
     defaults = {
       preview = {
         treesitter = false,
+      },
+      mappings = {
+        i = { ['<CR>'] = open_selected },
+        n = { ['<CR>'] = open_selected },
       },
       get_selection_window = function(picker)
         local orig_win = picker.original_win_id
