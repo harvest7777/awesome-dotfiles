@@ -105,7 +105,7 @@ vim.keymap.set('n', '<leader>cc', function()
   vim.cmd('write')
   local src = vim.fn.expand('%:t')
   local out = vim.fn.expand('%:t:r')
-  vim.system({ 'clang++', '-std=c++17', '-stdlib=libc++', src, '-o', out },
+  vim.system({ 'g++-15', '-std=c++17', '-O2', '-Wall', src, '-o', out },
     { cwd = vim.fn.expand('%:p:h'), text = true },
     function(res)
       vim.schedule(function()
