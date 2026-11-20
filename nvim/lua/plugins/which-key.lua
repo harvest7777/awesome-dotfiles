@@ -14,6 +14,7 @@ return {
       { '<leader>g', group = 'git / grug / tab' },
       { '<leader>h', group = 'git hunk' },
       { '<leader>i', group = 'PR link' },
+      { '<leader>j', group = 'competitive' },
       { '<leader>k', group = 'leetcode' },
       { '<leader>l', group = 'wrap / latex' },
       { '<leader>m', group = 'markdown' },
