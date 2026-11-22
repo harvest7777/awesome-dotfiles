@@ -24,6 +24,8 @@ return {
     downloaded_problems_path = '$(HOME)/Developer/problems/$(PROBLEM)/main.$(FEXT)',
     downloaded_contests_directory = '$(HOME)/Developer/problems/$(CONTEST)',
     downloaded_contests_problems_path = '$(PROBLEM)/main.$(FEXT)',
+    -- :Tuna lib (<leader>jl) picks snippets out of these files, by TUNALIB marks
+    library = { path = '~/Developer/problems/library' },
     keymaps = { preset = '<leader>j' },
   },
 }
