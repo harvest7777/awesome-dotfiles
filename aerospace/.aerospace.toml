@@ -168,6 +168,13 @@ run = 'layout floating'
     alt-shift-k = 'move up'
     alt-shift-l = 'move right'
 
+    # Multi-monitor: focus the other monitor, or drag the whole workspace over.
+    # See: https://nikitabobko.github.io/AeroSpace/commands#focus-monitor
+    alt-leftSquareBracket = 'focus-monitor --wrap-around prev'
+    alt-rightSquareBracket = 'focus-monitor --wrap-around next'
+    alt-shift-leftSquareBracket = ['move-workspace-to-monitor --wrap-around prev', 'focus-monitor --wrap-around prev']
+    alt-shift-rightSquareBracket = ['move-workspace-to-monitor --wrap-around next', 'focus-monitor --wrap-around next']
+
     # See: https://nikitabobko.github.io/AeroSpace/commands#resize
     alt-o = 'resize smart -50'
     alt-p = 'resize smart +50'
