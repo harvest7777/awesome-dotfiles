@@ -56,7 +56,19 @@ if.app-name-regex-substring = 'Preview'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'OpenWhispr'
+if.app-name-regex-substring = 'Blur'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'OrbStack'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.gizmolabs.openwhispr'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'io.tailscale.ipn.macsys'
 run = 'layout floating'
 
 [[on-window-detected]]
