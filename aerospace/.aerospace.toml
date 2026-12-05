@@ -112,6 +112,11 @@ run = 'layout floating'
 if.app-id = 'com.valvesoftware.steam.helper'
 run = 'layout floating'
 
+# KiCad and its standalone editors (each is its own org.kicad.* bundle)
+[[on-window-detected]]
+if.app-name-regex-substring = '^(KiCad|PCB Editor|Schematic Editor|Gerber Viewer|PCB Calculator|Image Converter|Drawing Sheet Editor)$'
+run = 'layout floating'
+
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
 # Possible values:
 # - Constant:     gaps.outer.top = 8
