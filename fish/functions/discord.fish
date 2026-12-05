@@ -1,10 +1,11 @@
 # Shrink a video under Discord's 20MB upload cap by spreading an 18MB budget
 # over its duration; two-pass x264 still overshoots on some clips, so re-encode
-# at a proportionally lower bitrate until it fits. Writes discord_<name> next
-# to the input
+# at a proportionally lower bitrate until it fits. Writes to the optional
+# second argument, else discord_<name> next to the input
 function discord
     set -l in $argv[1]
     set -l out (path dirname $in)/discord_(path basename $in)
+    set -q argv[2]; and set out $argv[2]
     set -l limit 19000000
     set -l dur (ffprobe -v error -show_entries format=duration -of csv=p=0 $in)
     set -l vbit (math -s0 "144000 / $dur - 128")
