@@ -11,8 +11,8 @@ function discord
     set -l vbit (math -s0 "144000 / $dur - 128")
     set -l log (mktemp -d)/pass
     while true
-        ffmpeg -y -i $in -vf scale=-2:720 -c:v libx264 -preset medium -b:v {$vbit}k -pass 1 -passlogfile $log -an -f mp4 /dev/null
-        and ffmpeg -y -i $in -vf scale=-2:720 -c:v libx264 -preset medium -b:v {$vbit}k -pass 2 -passlogfile $log -c:a aac -b:a 128k $out
+        ffmpeg -y -i $in -vf scale=-2:540 -c:v libx264 -preset medium -b:v {$vbit}k -pass 1 -passlogfile $log -an -f mp4 /dev/null
+        and ffmpeg -y -i $in -vf scale=-2:540 -c:v libx264 -preset medium -b:v {$vbit}k -pass 2 -passlogfile $log -c:a aac -b:a 128k $out
         or return 1
         set -l size (stat -f %z $out)
         test $size -le $limit; and return 0
