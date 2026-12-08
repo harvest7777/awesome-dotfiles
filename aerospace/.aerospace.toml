@@ -169,8 +169,6 @@ run = 'layout floating'
     # true borderless (own macOS Space); needs 'Displays have separate Spaces' on
     alt-shift-z = 'macos-native-fullscreen'
     alt-equal = 'balance-sizes'
-    alt-y = 'exec-and-forget /Users/ryantran/Developer/dotfiles/aerospace/note-popup.sh todo'
-    alt-w = 'exec-and-forget /Users/ryantran/Developer/dotfiles/aerospace/note-popup.sh scratch'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
     alt-h = 'focus left'
