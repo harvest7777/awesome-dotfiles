@@ -85,7 +85,8 @@ vim.lsp.config('yamlls', {
 })
 
 vim.lsp.config('clangd', {
-  cmd = { 'clangd' },
+  -- lets clangd ask Homebrew GCC for its headers when a .clangd picks it as compiler
+  cmd = { 'clangd', '--query-driver=/opt/homebrew/bin/g++-15' },
   filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
   root_markers = { 'compile_commands.json', 'compile_flags.txt', '.git' },
 })
